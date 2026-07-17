@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion-Based Music Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🎵😊</div>
+        <h1>Emotion-Based Music Recommender</h1>
+        <p class="subtitle">Capture your emotion and discover matching playlists</p>
+        
+        <!-- Mode Toggle -->
+        <div class="mode-toggle">
+            <button id="camera-mode-btn" class="mode-btn active">📷 Camera Mode</button>
+            <button id="text-mode-btn" class="mode-btn">✍️ Text Mode</button>
+        </div>
+        
+        <!-- Camera Section -->
+        <div id="camera-mode" class="camera-section">
+            <video id="video" autoplay></video>
+            <canvas id="canvas"></canvas>
+            <button id="capture-btn" class="btn-primary">Capture Photo</button>
+            <p class="camera-tip">💡 Tip: Ensure good lighting and face the camera directly for best results</p>
+            <button id="try-again-btn" class="btn-secondary" style="display: none;">Try Again</button>
+        </div>
+        
+        <!-- Text Input Section -->
+        <div id="text-mode" class="text-section" style="display: none;">
+            <h3>How are you feeling?</h3>
+            <textarea id="mood-text" placeholder="Type how you're feeling... (e.g., 'I'm so excited and happy today!' or 'Feeling really down and sad')"></textarea>
+            <button id="analyze-btn" class="btn-primary">Analyze Mood</button>
+            <p class="text-tip">💡 Tip: Be descriptive! The more detail, the better the emotion detection</p>
+        </div>
+        
+        <!-- Loading State -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing your emotion...</p>
+        </div>
+        
+        <!-- Results Section -->
+        <div id="results" class="results-section" style="display: none;">
+            <div class="emotion-result">
+                <h2>Detected Emotion: <span id="emotion-name"></span></h2>
+                <div id="emotion-scores" class="emotion-scores"></div>
+            </div>
+            
+            <h3>Recommended Playlists</h3>
+            <div id="playlists-container" class="playlists-container"></div>
+        </div>
+        
+        <!-- Error Message -->
+        <div id="error" class="error-message" style="display: none;"></div>
+        
+        <!-- Analytics Button -->
+        <a href="/analytics" style="display: block; margin: 30px auto 20px; width: fit-content; background: rgba(29, 185, 84, 0.2); border: 2px solid #1DB954; color: #1DB954; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-size: 16px; transition: all 0.3s; text-align: center;">
+            📊 View Analytics
+        </a>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

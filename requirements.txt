@@ -1,0 +1,10 @@
+Flask==3.0.0
+numpy<2.0.0
+opencv-python==4.9.0.80
+deepface==0.0.90
+spotipy==2.23.0
+tensorflow>=2.16.0
+Pillow==10.2.0
+tf-keras
+vaderSentiment==3.3.2
+python-dotenv==1.0.0
